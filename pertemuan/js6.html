@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masukkan Angka</title>
+</head>
+<body>
+    <script>
+        var input_Angka =  window.prompt("Masukkan Angka bilangan bulat (Misal : 10)")
+
+        if (input_Angka != null) {
+            var angka = Number(input_Angka)
+            if (input_Angka.trim() == "" || Number.isNaN(angka)) {
+                window.alert("Inputan Bukan Angka");
+            } else if (!Number.isInteger(angka)) {
+                window.alert("Angka Bukan Bilangan Bulat");
+            } else if (angka % 2 == 0) {
+                window.alert(angka + " Adalah Bilangan Genap")
+            } else {
+                window.alert(angka + " Adalah Bilangan Ganjil")
+            }
+        }
+    </script>
+</body>
+</html>
