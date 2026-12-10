@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo Location</title>
+</head>
+<body onload="initLocation()">
+
+    <div id="message">Looking Up Location</div>
+    
+    <script>
+        var messageDiv = document.getElementById("message");
+
+        function initLocation(){
+            var geo_Location = navigator.geolocation;
+            if (geo_Location){
+                try {
+                    navigator.geolocation.getCurrentPosition(successCallback, errorCallback);
+                } catch (err) {
+                    messageDiv.innerHTML = "Error: ";
+                }
+            } else {
+                messageDiv.innerHTML = "Geolocation is not supported by this browser.";
+            }
+        }
+
+        function successCallback(location){
+            message.innerHTML = "<p> Latitude : " + location.coords.latitude + "</p>" +
+                                "<p> Longitude : " + location.coords.longitude + "</p>";
+        }
+
+        function errorCallback(error){
+            messageDiv.innerHTML = "There was an error looking up your location" 
+        }
+        </script>
+</body>
+</html>

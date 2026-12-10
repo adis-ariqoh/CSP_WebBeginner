@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animasi</title>
+</head>
+<body onload="init()">
+    <script>
+        function move_paragraph(){
+            next=current+"px";
+            current += 1;
+            
+            if(current > 300){
+                current = 0;
+            }
+            paragraph.style.left = next;
+            var rate = 18;
+            setTimeout(move_paragraph, rate);
+        }
+
+        function init(){
+            paragraph = document.getElementById("original");
+            paragraph.style.position = "absolute";
+            current = 0;
+            move_paragraph();
+        }
+    </script>
+
+
+    <h1>Animasi</h1>
+    <p id="original">This is a paragraph that will move across the screen.</p
+</body>
+</html>

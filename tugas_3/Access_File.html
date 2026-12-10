@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access File</title>
+</head>
+<body>
+    <script>
+        function acknowledge(find_handle){
+            var size = find_handle.size;
+            var fname = find_handle.name;
+            var message = "You have chosen the file " + fname + " this appears to be a recognizable image, totaling " + size + "bytes in size.";
+            alert(message);
+        }
+
+        function complain(fname){
+            var message = "You have chosen the file " + fname + " does not appear to have an acceptable extension.";
+            alert(message);
+        }
+
+        function handle_file_selection(item){
+            var f = item.files[0];
+            var fname = f.name;
+            var last_index = fname.lastIndexOf(".");
+            if(last_index == -1){
+                complain(fname);
+                return;
+            }
+
+            var ext = fname.substr(last_index + 1);
+            if (ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "gif"){
+                acknowledge(f);
+            } else {
+                complain(fname);
+            }
+        }
+    </script>
+
+    <h1>File Access</h1>
+    <input type="file" name="" onchange="handle_file_selection(this)" id="">
+</body>
+</html>
